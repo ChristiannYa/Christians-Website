@@ -12,7 +12,7 @@ export const portfolio = [
       { id: 3, skill: "Gsap", icon: skills.gsap },
     ],
     desc: "Bridal makeup artist, serving weddings in Texas. Showcases clients services, expertise, packages, and a minimal animation for the landing page, in an elegant interface.",
-    link: "https://hautebridalglam.com/",
+    link: "https://hautebridalglam.netlify.app//",
   },
   {
     id: 2,
@@ -49,6 +49,6 @@ export const portfolio = [
       { id: 3, skill: "Tailwind", icon: skills.tw },
     ],
     desc: "Full-stack 3D modeling and rendering website. Features a portfolio gallery, and a login/signup authentication system to purchase selected services. Built with Nextjs and Redux Toolkit.",
-    link: "https://vadas3dstudio.com/",
+    link: "https://vadas3dstudio.vercel.app/",
   },
 ];
