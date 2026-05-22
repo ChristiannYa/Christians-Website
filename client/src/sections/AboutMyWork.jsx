@@ -28,9 +28,9 @@ const AboutMyWork = ({ isDarkMode }) => {
                 <span className="font-[600]">Kotlin</span> for backend and/or Android development, 
                 and{" "} <span className="font-[600]">PostgreSQL</span> for database 
                 management. 
-                My development process is structured and user-focused, covering 
-                each layer of your website/application, interface design, logic, and 
-                backend, built to work together seamlessly
+                My development process covers every layer of your website or application, 
+				including interface design, application logic, and backend integration, 
+				ensuring a seamless user experience
               </p>
             </div>
 
