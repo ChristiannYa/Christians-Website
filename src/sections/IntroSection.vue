@@ -16,14 +16,9 @@ import { scrollToSection } from "../utils/scrollToSection";
                     Hi I am christian
                 </h1>
                 <div class="w-[400px] max-md:w-full flexcol gap-y-1">
-                    <div>
-                        <p class="paragraph-lg leading-tight font-bold">
-                            Full-Stack Web & Android App Developer
-                        </p>
-                        <p class="paragraph opacity-80">
-                            Based in Houston, TX
-                        </p>
-                    </div>
+                    <p class="paragraph-lg leading-tight font-bold">
+                        Full-Stack Web & Android App Developer
+                    </p>
                     <div class="space-y-1">
                         <p class="paragraph-lg">
                             I build visually engaging websites and Android apps
@@ -32,6 +27,9 @@ import { scrollToSection } from "../utils/scrollToSection";
                         <p class="paragraph-lg">
                             Outside of web-app development, you'll find me
                             playing chess, watching movie or a TV show.
+                        </p>
+                        <p class="paragraph intro__location">
+                            Based in houston, tx
                         </p>
                     </div>
                     <div
@@ -53,3 +51,12 @@ import { scrollToSection } from "../utils/scrollToSection";
         </div>
     </section>
 </template>
+
+<style scoped>
+.intro__location {
+    text-align: right;
+    font-family: var(--ff-4);
+    /* The italic is the cursive style of Victor Mono */
+    font-style: italic;
+}
+</style>

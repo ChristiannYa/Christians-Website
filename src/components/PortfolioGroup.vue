@@ -15,10 +15,10 @@ const { currentIndex, syncCurrentIndex, showPrevious, showNext } = useCarousel(
 
 <template>
     <div class="portfolio">
-        <h2 class="portfolio__title mb-1">{{ group.title }}</h2>
+        <h2 class="portfolio__title">{{ group.title }}</h2>
         <aside v-if="group.projects.length > 1" class="portfolio__lengthInfo">
             <div class="bg-acc-1 rounded-xl px-2 py-1">
-                <p class="text-white text-xs font-nunito">
+                <p class="text-white text-xs font-shantellSans">
                     {{ currentIndex + 1 }}/{{ group.projects.length }}
                 </p>
             </div>
@@ -67,7 +67,7 @@ const { currentIndex, syncCurrentIndex, showPrevious, showNext } = useCarousel(
 
 .portfolio__title {
     font-family: var(--ff-3);
-    font-size: 1.6rem;
+    font-size: 1.2rem;
     color: var(--acc-1);
 }
 

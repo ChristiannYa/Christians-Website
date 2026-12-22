@@ -42,7 +42,7 @@ const isDarkMode = defineModel<boolean>({ required: true });
 
 .checkbox:checked + .switch-label {
     background-color: var(--dark);
-    border: 2px solid var(--light);
+    border: 2px solid var(--text1-op-full);
 }
 
 .slider {
@@ -67,8 +67,8 @@ const isDarkMode = defineModel<boolean>({ required: true });
 
 .checkbox:checked + .switch-label .slider::before {
     transform: translateX(30px);
-    -webkit-box-shadow: inset 8px -4px 0px 0px var(--light);
-    box-shadow: inset 8px -4px 0px 0px #d4d4d8;
+    -webkit-box-shadow: inset 8px -4px 0px 0px var(--text1-op-full);
+    box-shadow: inset 8px -4px 0px 0px var(--text1-op-full);
     background-color: var(--dark); /* has to match background */
 }
 </style>

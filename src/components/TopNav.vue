@@ -96,7 +96,7 @@ const links = computed(() =>
 }
 
 .topnav__link {
-    width: 67px;
+    width: 76px;
     font-family: var(--ff-3);
     font-weight: 600;
     color: var(--link-color);
