@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { miscellaneous } from "../assets/icons";
+import { miscellaneous, socials } from "../assets/icons";
 
 const props = defineProps<{ isDarkMode: boolean }>();
 
 const EMAIL = "chris.lopez.webdev@gmail.com";
+const GITHUB_URL = "https://github.com/ChristiannYa";
 const START_YEAR = 2024;
 const COPIED_FEEDBACK_MS = 2000;
 
@@ -35,19 +36,40 @@ const copyEmail = async () => {
                     get in touch. I'm always open to hearing what you have in
                     mind!
                 </p>
-                <button
-                    type="button"
-                    class="contact__email mt-3 ml-auto"
-                    :aria-label="
-                        isCopied ? 'Email copied' : `Copy email ${EMAIL}`
-                    "
-                    @click="copyEmail"
-                >
-                    <span class="contact__address">{{ EMAIL }}</span>
-                    <span class="contact__copy">
-                        <img :src="copyIcon" alt="" class="contact__icon" />
-                    </span>
-                </button>
+                <div class="flex flex-wrap justify-end gap-2 mt-3">
+                    <a
+                        class="contact__pill"
+                        :href="GITHUB_URL"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <span class="contact__address">GitHub</span>
+                        <span class="contact__copy">
+                            <img
+                                :src="
+                                    isDarkMode
+                                        ? socials.github.light
+                                        : socials.github.dark
+                                "
+                                alt=""
+                                class="contact__icon"
+                            />
+                        </span>
+                    </a>
+                    <button
+                        type="button"
+                        class="contact__pill"
+                        :aria-label="
+                            isCopied ? 'Email copied' : `Copy email ${EMAIL}`
+                        "
+                        @click="copyEmail"
+                    >
+                        <span class="contact__address">{{ EMAIL }}</span>
+                        <span class="contact__copy">
+                            <img :src="copyIcon" alt="" class="contact__icon" />
+                        </span>
+                    </button>
+                </div>
             </div>
 
             <div class="contact__footer flex flex-col mt-8 pt-6">
@@ -76,7 +98,7 @@ const copyEmail = async () => {
         color-mix(in srgb, var(--text1-op-full) 40%, transparent);
 }
 
-.contact__email {
+.contact__pill {
     --line: color-mix(in srgb, var(--text1-op-full) 15%, transparent);
 
     /* The paddings and the copy button scale with this size */
@@ -86,7 +108,6 @@ const copyEmail = async () => {
     padding: 0.25em 0.25em 0.25em 0.875em;
     gap: 0.75em;
 
-    width: fit-content;
     display: flex;
     align-items: center;
 
@@ -96,12 +117,12 @@ const copyEmail = async () => {
     transition: border-color 0.2s ease;
 }
 
-.contact__email:focus-visible {
+.contact__pill:focus-visible {
     border-color: var(--acc-1);
 }
 
 @media (hover: hover) {
-    .contact__email:hover {
+    .contact__pill:hover {
         border-color: var(--acc-1);
     }
 }
@@ -114,7 +135,7 @@ const copyEmail = async () => {
     font-family: var(--ff-2);
 }
 
-/* Round backdrop which holds the copy icon */
+/* Round backdrop which holds the pill's icon */
 .contact__copy {
     width: 1.875em;
     height: 1.875em;
