@@ -17,6 +17,11 @@ html {
     color-scheme: light dark;
 }
 
+/* Default font, so that text never depends on the system's font */
+body {
+    font-family: var(--ff-3);
+}
+
 @layer components {
     .wh-fit {
         @apply w-fit h-fit;

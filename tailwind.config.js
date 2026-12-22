@@ -9,7 +9,7 @@ export default {
       fontFamily: {
         robot: ['MR ROBOT', 'monospace'],
         albertSans: ['Albert Sans', 'serif'],
-        shantellSans: ['Shantell Sans', 'cursive'],
+        shantellSans: ['var(--ff-3)'],
       },
     },
   },
