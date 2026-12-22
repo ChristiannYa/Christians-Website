@@ -6,7 +6,8 @@ import { copyText } from "../utils/copyText";
 const props = defineProps<{ isDarkMode: boolean }>();
 
 const EMAIL = "chris.lopez.webdev@gmail.com";
-const GITHUB_URL = "https://github.com/ChristiannYa";
+const GITHUB_NAME = "ChristiannYa";
+const GITHUB_URL = `https://github.com/${GITHUB_NAME}`;
 const START_YEAR = 2024;
 const COPIED_FEEDBACK_MS = 6000;
 
@@ -45,7 +46,7 @@ const copyEmail = async () => {
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <span class="contact__address">GitHub</span>
+                        <span class="contact__address">{{ GITHUB_NAME }}</span>
                         <span class="contact__copy">
                             <img
                                 :src="
