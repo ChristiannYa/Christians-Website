@@ -83,9 +83,14 @@ const copyEmail = async () => {
     transition: border-color 0.2s ease;
 }
 
-.contact__email:hover,
 .contact__email:focus-visible {
     border-color: var(--acc-1);
+}
+
+@media (hover: hover) {
+    .contact__email:hover {
+        border-color: var(--acc-1);
+    }
 }
 
 .contact__address {

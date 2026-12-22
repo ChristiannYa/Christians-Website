@@ -1,6 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,vue}'],
+  // Touch screens keep :hover after a tap, so only use it where it's real
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

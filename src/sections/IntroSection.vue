@@ -25,23 +25,33 @@ import { scrollToSection } from "../utils/scrollToSection";
                             and well made.
                         </p>
                         <p class="paragraph-lg">
-                            Outside of writing code, you'll find me playing
-                            chess, or watching a movie or a TV show.
+                            During my free time, you'll find me playing chess,
+                            watching a movie or a TV show, or working my way
+                            into
+                            <a
+                                href="#now"
+                                class="underline hover:text-acc-1"
+                                @click.prevent="scrollToSection('now')"
+                            >
+                                game development</a
+                            >.
                         </p>
+                    </div>
+                    <div class="flex flex-col items-end gap-3 mt-6 max-md:mb-6">
+                        <div
+                            class="overflow-hidden rounded-full w-[250px]
+                                aspect-square max-md:w-[200px]
+                                mt-0.5 shrink-0"
+                        >
+                            <img
+                                :src="christian"
+                                alt="Christian photo"
+                                class="object-cover object-[0%_20%] wh-full"
+                            />
+                        </div>
                         <p class="paragraph intro__location">
                             Based in houston, tx
                         </p>
-                    </div>
-                    <div
-                        class="overflow-hidden rounded-full w-[250px]
-                            aspect-square max-md:w-[200px] max-md:my-6
-                            max-md:mx-auto mt-0.5"
-                    >
-                        <img
-                            :src="christian"
-                            alt="Christian photo"
-                            class="object-cover object-[0%_20%] wh-full"
-                        />
                     </div>
                 </div>
             </div>
@@ -54,7 +64,6 @@ import { scrollToSection } from "../utils/scrollToSection";
 
 <style scoped>
 .intro__location {
-    text-align: right;
     font-family: var(--ff-4);
     /* The italic is the cursive style of Victor Mono */
     font-style: italic;
