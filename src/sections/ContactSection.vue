@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { miscellaneous, socials } from "../assets/icons";
+import { copyText } from "../utils/copyText";
 
 const props = defineProps<{ isDarkMode: boolean }>();
 
 const EMAIL = "chris.lopez.webdev@gmail.com";
 const GITHUB_URL = "https://github.com/ChristiannYa";
 const START_YEAR = 2024;
-const COPIED_FEEDBACK_MS = 2000;
+const COPIED_FEEDBACK_MS = 6000;
 
 const currentYear = new Date().getFullYear();
 const isCopied = ref(false);
@@ -20,7 +21,8 @@ const copyIcon = computed(() => {
 });
 
 const copyEmail = async () => {
-    await navigator.clipboard.writeText(EMAIL);
+    if (!(await copyText(EMAIL))) return;
+
     isCopied.value = true;
     setTimeout(() => (isCopied.value = false), COPIED_FEEDBACK_MS);
 };
@@ -66,7 +68,11 @@ const copyEmail = async () => {
                     >
                         <span class="contact__address">{{ EMAIL }}</span>
                         <span class="contact__copy">
-                            <img :src="copyIcon" alt="" class="contact__icon" />
+                            <img
+                                :src="copyIcon"
+                                alt=""
+                                class="contact__icon"
+                            />
                         </span>
                     </button>
                 </div>
@@ -114,17 +120,10 @@ const copyEmail = async () => {
     border: 1px solid var(--line);
     border-radius: 9999px;
     color: var(--text1-op-full);
-    transition: border-color 0.2s ease;
 }
 
 .contact__pill:focus-visible {
     border-color: var(--acc-1);
-}
-
-@media (hover: hover) {
-    .contact__pill:hover {
-        border-color: var(--acc-1);
-    }
 }
 
 .contact__address {
