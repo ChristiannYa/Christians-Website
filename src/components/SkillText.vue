@@ -15,8 +15,12 @@ defineProps<{ skill: SkillName }>();
     font-family: var(--ff-4);
     /* The italic is the cursive style of Victor Mono */
     font-style: italic;
-    font-weight: 500;
+    font-weight: 600;
     /* Blended with the text color to stay readable in both themes */
-    color: color-mix(in srgb, var(--accent) 55%, var(--text1-op-full));
+    color: color-mix(
+        in srgb,
+        var(--accent) var(--accent-strength),
+        var(--text1-op-full)
+    );
 }
 </style>

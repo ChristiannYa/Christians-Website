@@ -23,6 +23,9 @@
 
     --componentBg-1: rgba(255, 255, 255, 0.08);
     --componentBg-2: #eaedee;
+
+    /* How much of its accent a skill name keeps, the rest is text color */
+    --accent-strength: 92%;
 }
 
 [data-theme="dark"] {
@@ -37,6 +40,8 @@
 
     --componentBg-1: rgba(0, 0, 0, 0.12);
     --componentBg-2: #101010;
+
+    --accent-strength: 80%;
 }
 
 body {
