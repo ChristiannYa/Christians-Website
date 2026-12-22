@@ -47,9 +47,7 @@ const isDarkMode = defineModel<boolean>({ required: true });
     justify-content: center;
     align-items: center;
 
-    border-radius: 50%;
     color: var(--acc-1);
-    background: color-mix(in srgb, var(--acc-1) 14%, transparent);
     transition: margin-left 0.3s ease;
 }
 
