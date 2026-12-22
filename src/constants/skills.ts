@@ -51,6 +51,11 @@ export const skillGroups: SkillGroup[] = [
                 icon: skills.vue,
             },
             {
+                label: "ExpressJs",
+                accents: skillAccents.Express,
+                icon: skills.express,
+            },
+            {
                 label: "Tailwind",
                 accents: skillAccents.Tailwind,
                 icon: skills.tw,
