@@ -30,26 +30,22 @@ const copyEmail = async () => {
         <div class="section__child">
             <div class="contact__card p-4 rounded-2xl">
                 <h2 class="subheading">Contact Me</h2>
-                <p class="paragraph-lg">
-                    If you've liked my work, and would like to reach for more
-                    information, you'll find my email below. I'd love to hear
-                    about your ideas and how I can help you bring them to life.
+                <p class="paragraph">
+                    If there's something I can help you with, don't hesitate to
+                    get in touch. I'm always open to hearing what you have in
+                    mind!
                 </p>
-                <div class="flex items-center flex-wrap gap-x-2 mt-1 w-fit">
-                    <p class="paragraph-lg mt-1">{{ EMAIL }}</p>
-                    <button
-                        class="flex-center w-[17px] h-[17px]"
-                        aria-label="copy-email"
-                        @click="copyEmail"
-                    >
-                        <img
-                            :src="copyIcon"
-                            :alt="isCopied ? 'Copied' : 'Copy email'"
-                            width="17"
-                            height="17"
-                        />
-                    </button>
-                </div>
+                <button
+                    type="button"
+                    class="contact__email mt-3"
+                    :aria-label="isCopied ? 'Email copied' : `Copy email ${EMAIL}`"
+                    @click="copyEmail"
+                >
+                    <span class="contact__address">{{ EMAIL }}</span>
+                    <span class="contact__copy">
+                        <img :src="copyIcon" alt="" width="16" height="16" />
+                    </span>
+                </button>
             </div>
 
             <div class="flex flex-col mt-12">
@@ -70,5 +66,50 @@ const copyEmail = async () => {
 .contact__card {
     width: min(100%, 800px);
     background: var(--componentBg-2);
+    border: 1px solid color-mix(in srgb, var(--text1-op-full) 15%, transparent);
+}
+
+.contact__email {
+    --line: color-mix(in srgb, var(--text1-op-full) 15%, transparent);
+
+    max-width: 100%;
+    padding: 4px 4px 4px 14px;
+    gap: 12px;
+
+    display: inline-flex;
+    align-items: center;
+
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    color: var(--text1-op-full);
+    transition: border-color 0.2s ease;
+}
+
+.contact__email:hover,
+.contact__email:focus-visible {
+    border-color: var(--acc-1);
+}
+
+.contact__address {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: left;
+
+    font-family: var(--ff-2);
+    font-size: 0.875rem;
+}
+
+/* Round backdrop which holds the copy icon */
+.contact__copy {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+    background: var(--line);
 }
 </style>
