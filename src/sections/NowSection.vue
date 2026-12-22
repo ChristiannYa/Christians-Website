@@ -42,13 +42,12 @@ defineProps<{ isDarkMode: boolean }>();
                 </ul>
 
                 <p class="paragraph-lg mt-3">
-                    Want to join in?
                     <a
                         href="#contact"
                         class="underline hover:text-acc-1"
                         @click.prevent="scrollToSection('contact')"
                     >
-                        Get in touch
+                        Want to join in?
                     </a>
                 </p>
             </div>
