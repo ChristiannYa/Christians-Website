@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import SkillIcon from "../components/SkillIcon.vue";
+import SkillText from "../components/SkillText.vue";
 import { deliverItems } from "../constants/deliver";
 import { skillsData } from "../constants/skills";
 
@@ -15,20 +16,18 @@ defineProps<{ isDarkMode: boolean }>();
                 <div class="amw__sectionOne">
                     <div class="paragraph-lg pt-1 pb-4">
                         <p>
-                            I specialize in developing <b>websites</b> and
-                            <b>Android applications</b> that balance aesthetics
-                            and user experience. I use technologies like
-                            <span class="font-[600]">VueJs</span> and
-                            <span class="font-[600]">Tailwind</span> for the
-                            interface,
-                            <span class="font-[600]">Kotlin</span> for backend
-                            and/or Android development, and
-                            <span class="font-[600]">PostgreSQL</span> for
-                            database management. My development process covers
-                            every layer of your website or application,
-                            including interface design, application logic, and
-                            backend integration, ensuring a seamless user
-                            experience
+                            I build software that is
+                            <b>reliable</b> and easy to use. I work across the
+                            whole project, from interface design to application
+                            logic and data.
+                            <br />
+                            My go-to tools are
+                            <SkillText skill="Vue">VueJs</SkillText> with
+                            <SkillText skill="TypeScript" /> for interfaces,
+                            <SkillText skill="Express">ExpressJs</SkillText>
+                            for simple and quick APIs,
+                            <SkillText skill="Kotlin" /> for Android, and
+                            <SkillText skill="PostgreSQL" /> for databases.
                         </p>
                     </div>
 
@@ -78,6 +77,10 @@ defineProps<{ isDarkMode: boolean }>();
     width: 70%;
 }
 
+.amw__sectionOne p .skillText {
+    font-size: 0.875em;
+}
+
 .amw__sectionOne ul {
     padding-top: 12px;
     gap: 12px 0;
@@ -89,7 +92,8 @@ defineProps<{ isDarkMode: boolean }>();
 .amw__sectionOne li {
     font-family: var(--ff-3);
     font-size: 1rem;
-    color: var(--text1-op-md);
+    line-height: 1.3;
+    color: color-mix(in srgb, var(--text1-op-full) 80%, transparent);
 
     display: flex;
     gap: 0 14px;

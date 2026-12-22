@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PortfolioProject } from "../constants/portfolio";
-import { skillAccents } from "../constants/skillAccents";
 import PortfolioVideo from "./PortfolioVideo.vue";
+import SkillText from "./SkillText.vue";
 
 defineProps<{ item: PortfolioProject }>();
 </script>
@@ -32,14 +32,12 @@ defineProps<{ item: PortfolioProject }>();
             </a>
         </div>
         <div class="gap-x-1 flex flex-wrap mt-1">
-            <span
+            <SkillText
                 v-for="tool in item.tools"
                 :key="tool.id"
+                :skill="tool.skill"
                 class="portfolio__items__skill"
-                :style="{ '--accent': skillAccents[tool.skill] }"
-            >
-                {{ tool.skill }}
-            </span>
+            />
         </div>
         <p class="paragraph">{{ item.desc }}</p>
     </div>
@@ -67,13 +65,7 @@ defineProps<{ item: PortfolioProject }>();
 }
 
 .portfolio__items__skill {
-    font-family: var(--ff-4);
-    /* The italic is the cursive style of Victor Mono */
-    font-style: italic;
-    font-weight: 500;
     font-size: 0.875rem;
-    /* Blended with the text color to stay readable in both themes */
-    color: color-mix(in srgb, var(--accent) 55%, var(--text1-op-full));
 }
 
 @media (max-width: 48rem) {
