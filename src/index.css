@@ -17,9 +17,10 @@ html {
     color-scheme: light dark;
 }
 
-/* Default font, so that text never depends on the system's font */
+/* Default font and color, so that text never depends on the system's */
 body {
     font-family: var(--ff-3);
+    color: var(--text1-op-full);
 }
 
 @layer components {
