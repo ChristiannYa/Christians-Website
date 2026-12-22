@@ -46,7 +46,7 @@ export const skillGroups: SkillGroup[] = [
         title: "Frameworks",
         skills: [
             {
-                label: "VueJs",
+                label: "Vue",
                 accents: skillAccents.Vue,
                 icon: skills.vue,
             },

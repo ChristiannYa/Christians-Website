@@ -2,7 +2,7 @@
 export const skillAccents = {
     Express: ["#81CD39"],
     Kotlin: ["#7F52FF", "#C711E1", "#E44857"],
-    Nextjs: ["#007ACC"],
+    NextJs: ["#007ACC"],
     PostgreSQL: ["#336791", "#FFFFFF"],
     React: ["#00D8FF"],
     Rust: ["#CE422B"],

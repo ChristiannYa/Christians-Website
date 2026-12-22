@@ -20,9 +20,9 @@ defineProps<{ isDarkMode: boolean }>();
                             logic and data.
                             <br />
                             My go-to tools are
-                            <SkillText skill="Vue">VueJs</SkillText> with
+                            <SkillText skill="Vue" /> with
                             <SkillText skill="TypeScript" /> for interfaces,
-                            <SkillText skill="Express">ExpressJs</SkillText>
+                            <SkillText skill="Express" />
                             for simple and quick APIs,
                             <SkillText skill="Kotlin" /> for Android, and
                             <SkillText skill="PostgreSQL" /> for databases.

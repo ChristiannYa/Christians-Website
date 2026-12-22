@@ -59,7 +59,7 @@ const tgPhotography: PortfolioProject = {
 const vadasStudio: PortfolioProject = {
     title: "Vadas 3D Studio",
     preview: { type: "image", src: portfolioImages.vadas3dstudio },
-    tools: [{ id: 1, skill: "Nextjs" }],
+    tools: [{ id: 1, skill: "NextJs" }],
     desc: "Full-stack 3D modeling and rendering website. Features a portfolio gallery, and a login/signup authentication system to purchase selected services. Built with Nextjs and Redux Toolkit.",
     link: "https://vadas3dstudio.vercel.app/",
 };
