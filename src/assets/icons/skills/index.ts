@@ -8,6 +8,8 @@ import neovim from "./neovim-icon.svg";
 import kitty from "./kitty-icon.svg";
 import cachyos from "./cachyos-icon.svg";
 import tux from "./tux-icon.svg";
+import godot from "./godot-icon.svg";
+import blender from "./blender-icon.svg";
 
 export const skills = {
   kotlin,
@@ -20,4 +22,6 @@ export const skills = {
   kitty,
   cachyos,
   tux,
+  godot,
+  blender,
 };

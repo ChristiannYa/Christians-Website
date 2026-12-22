@@ -10,6 +10,9 @@ import homeActive from './homeActive-icon.svg';
 import portfolioDark from './portfolioDark-icon.svg';
 import portfolioLight from './portfolioLight-icon.svg';
 import portfolioActive from './portfolioActive-icon.svg';
+import nowDark from './nowDark-icon.svg';
+import nowLight from './nowLight-icon.svg';
+import nowActive from './nowActive-icon.svg';
 
 export const navigation = {
   about: {
@@ -28,6 +31,12 @@ export const navigation = {
     dark: homeDark,
     light: homeLight,
     active: homeActive,
+    hasTheme: true,
+  },
+  now: {
+    dark: nowDark,
+    light: nowLight,
+    active: nowActive,
     hasTheme: true,
   },
   portfolio: {

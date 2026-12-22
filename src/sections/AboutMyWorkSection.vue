@@ -47,8 +47,4 @@ defineProps<{ isDarkMode: boolean }>();
     display: flex;
     flex-direction: column;
 }
-
-.amw__sectionOne p .skillText {
-    font-size: 0.875em;
-}
 </style>

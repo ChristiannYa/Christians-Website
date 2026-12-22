@@ -13,6 +13,8 @@ export const skillAccents = {
     Neovim: ["#57A143", "#16B0ED"],
     Kitty: ["#C9A06A"],
     CachyOS: ["#00CCFF", "#00AA88"],
+    Godot: ["#478CBF"],
+    Blender: ["#E87D0D", "#265787"],
 };
 
 export type SkillName = keyof typeof skillAccents;

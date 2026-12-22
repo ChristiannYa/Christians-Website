@@ -14,6 +14,12 @@ export interface SkillGroup {
     skills: Skill[];
 }
 
+const rust: Skill = {
+    label: "Rust",
+    accents: skillAccents.Rust,
+    icon: skills.rust,
+};
+
 export const skillGroups: SkillGroup[] = [
     {
         title: "Languages",
@@ -28,11 +34,7 @@ export const skillGroups: SkillGroup[] = [
                 accents: skillAccents.Kotlin,
                 icon: skills.kotlin,
             },
-            {
-                label: "Rust",
-                accents: skillAccents.Rust,
-                icon: skills.rust,
-            },
+            rust,
             {
                 label: "SQL",
                 accents: skillAccents.SQL,
@@ -75,5 +77,20 @@ export const skillGroups: SkillGroup[] = [
                 icon: skills.kitty,
             },
         ],
+    },
+];
+
+/** What I'm working with and learning at the moment */
+export const currentSkills: Skill[] = [
+    rust,
+    {
+        label: "Godot",
+        accents: skillAccents.Godot,
+        icon: skills.godot,
+    },
+    {
+        label: "Blender",
+        accents: skillAccents.Blender,
+        icon: skills.blender,
     },
 ];

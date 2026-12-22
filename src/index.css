@@ -23,6 +23,12 @@ body {
 }
 
 @layer components {
+    .card {
+        background: var(--componentBg-2);
+        border: 1px solid
+            color-mix(in srgb, var(--text1-op-full) 15%, transparent);
+    }
+
     .wh-fit {
         @apply w-fit h-fit;
     }

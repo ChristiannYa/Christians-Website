@@ -22,8 +22,9 @@ export const navLinks: NavLink[] = [
         label: "Work",
         icon: navigation.about,
     },
+    { id: 4, path: "#now", label: "Now", icon: navigation.now },
     {
-        id: 4,
+        id: 5,
         path: "#contact",
         label: "Contact",
         icon: navigation.contact,

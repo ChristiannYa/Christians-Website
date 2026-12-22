@@ -5,6 +5,11 @@
     color: var(--text1-op-full);
 }
 
+/* The cursive skill names look bigger than the text around them */
+.paragraph-lg .skillText {
+    font-size: 0.875em;
+}
+
 .paragraph {
     /* Normal paragraphs */
     font-family: var(--ff-3);
