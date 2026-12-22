@@ -6,7 +6,8 @@
 }
 
 /* The cursive skill names look bigger than the text around them */
-.paragraph-lg .skillText {
+.paragraph-lg .skillText,
+.paragraph .skillText {
     font-size: 0.875em;
 }
 

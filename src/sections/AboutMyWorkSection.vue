@@ -32,6 +32,14 @@ defineProps<{ isDarkMode: boolean }>();
 
                 <aside>
                     <SkillGroups :is-dark-mode="isDarkMode" />
+                    <p class="paragraph text-sm text-center mt-2">
+                        In the past, I've also worked with
+                        <SkillText skill="Go" />,
+                        <SkillText skill="PHP" />, and
+                        <SkillText skill="NextJs" />
+                        (<SkillText skill="React" />), but I'm most comfortable
+                        with the skills listed above.
+                    </p>
                 </aside>
             </div>
         </div>

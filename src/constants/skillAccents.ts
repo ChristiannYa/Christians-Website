@@ -1,6 +1,8 @@
 // Colors of each skill's logo, main color first
 export const skillAccents = {
     Express: ["#81CD39"],
+    Go: ["#00ADD8"],
+    PHP: ["#777BB4"],
     Kotlin: ["#7F52FF", "#C711E1", "#E44857"],
     NextJs: ["#007ACC"],
     PostgreSQL: ["#336791", "#5B9BD5"],
