@@ -3,8 +3,8 @@ import { computed, useTemplateRef } from "vue";
 import { navLinks } from "../constants/navLinks";
 import { useActiveSection } from "../composables/useActiveSection";
 import { useSectionScrollMargin } from "../composables/useSectionScrollMargin";
-import type { NavigationIcon } from "../types/icons";
 import { scrollToSection } from "../utils/scrollToSection";
+import MaskIcon from "./MaskIcon.vue";
 import ToggleThemeBtn from "./ToggleThemeBtn.vue";
 
 const isDarkMode = defineModel<boolean>("isDarkMode", { required: true });
@@ -12,31 +12,19 @@ const isDarkMode = defineModel<boolean>("isDarkMode", { required: true });
 const activeSection = useActiveSection();
 useSectionScrollMargin(useTemplateRef<HTMLElement>("topnav"));
 
-const getIconSource = (icon: NavigationIcon, isActive: boolean) => {
-    if (isActive) return icon.active;
-    return isDarkMode.value ? icon.light : icon.dark;
-};
-
 const links = computed(() =>
     navLinks.map(({ id, path, label, icon }) => {
         const sectionId = path.replace("#", "");
         const isActive = activeSection.value === sectionId;
 
-        return {
-            id,
-            path,
-            label,
-            sectionId,
-            isActive,
-            iconSource: getIconSource(icon, isActive),
-        };
+        return { id, path, label, icon, sectionId, isActive };
     }),
 );
 </script>
 
 <template>
     <header ref="topnav" class="topnav">
-        <div class="topnav__content">
+        <div class="topnav__content card">
             <ToggleThemeBtn v-model="isDarkMode" />
             <nav class="topnav__links">
                 <a
@@ -47,14 +35,12 @@ const links = computed(() =>
                     :class="{ active: link.isActive }"
                     @click.prevent="scrollToSection(link.sectionId)"
                 >
-                    <span class="min-[768px]:hidden">
-                        <img
-                            :src="link.iconSource"
-                            :alt="link.label"
-                            class="w-6"
-                            width="18"
-                            height="18"
-                        />
+                    <span
+                        class="min-[768px]:hidden"
+                        role="img"
+                        :aria-label="link.label"
+                    >
+                        <MaskIcon :src="link.icon" />
                     </span>
                     <span class="max-[768px]:hidden">{{ link.label }}</span>
                 </a>
@@ -66,6 +52,7 @@ const links = computed(() =>
 <style scoped>
 .topnav {
     height: 100%;
+    padding-left: 28px;
 
     display: flex;
     flex-direction: column;
@@ -77,8 +64,9 @@ const links = computed(() =>
 }
 
 .topnav__content {
-    padding: 0px 52px;
-    gap: 16px;
+    padding: 14px 10px 10px;
+    gap: 12px;
+    border-radius: 24px;
 
     display: flex;
     flex-direction: column;
@@ -87,7 +75,11 @@ const links = computed(() =>
 }
 
 .topnav__links {
-    gap: 18px 16px;
+    /* Sets the links apart from the theme toggle */
+    padding-top: 10px;
+    border-top: 1px solid
+        color-mix(in srgb, var(--text1-op-full) 15%, transparent);
+    gap: 4px;
 
     display: flex;
     justify-content: center;
@@ -96,22 +88,33 @@ const links = computed(() =>
 }
 
 .topnav__link {
-    width: 76px;
+    width: 96px;
+    padding: 6px 0;
+    border-radius: 9999px;
+
     font-family: var(--ff-3);
     font-weight: 600;
     color: var(--link-color);
     text-align: center;
-    transition: color 0.2s ease;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
 }
 
-@media (min-width: 768px) {
+@media (hover: hover) {
     .topnav__link:hover {
         color: var(--hover-link-color);
+        background: color-mix(
+            in srgb,
+            var(--text1-op-full) 10%,
+            transparent
+        );
     }
 }
 
 .topnav__link.active {
     color: var(--hover-link-active);
+    background: color-mix(in srgb, var(--acc-1) 14%, transparent);
     font-weight: bold;
 }
 
@@ -120,16 +123,19 @@ const links = computed(() =>
         width: 100%;
         height: fit-content;
         margin-top: 12px;
+        padding-left: 0;
     }
 
     .topnav__content {
-        background: var(--componentBg-2);
-        backdrop-filter: blur(2.5px);
-        -webkit-backdrop-filter: blur(2.5px);
-        border-radius: 12px;
+        /* See-through, so that the page blurs behind the bar */
+        background: color-mix(in srgb, var(--componentBg-2) 75%, transparent);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-radius: 9999px;
 
-        width: 90%;
-        padding: 8px;
+        /* Same width as the sections */
+        width: min(90%, 1200px);
+        padding: 6px 8px 6px 14px;
 
         flex-direction: row;
         justify-content: space-between;
@@ -137,11 +143,19 @@ const links = computed(() =>
 
     .topnav__links {
         flex-direction: row;
-        padding: 4px 0;
+        padding-top: 0;
+        border-top: none;
+        gap: 2px;
     }
 
     .topnav__link {
-        width: fit-content;
+        width: 40px;
+        height: 36px;
+        padding: 0;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 }
 </style>

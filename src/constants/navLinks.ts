@@ -1,11 +1,10 @@
 import { navigation } from "../assets/icons";
-import type { NavigationIcon } from "../types/icons";
 
 export interface NavLink {
     id: number;
     path: string;
     label: string;
-    icon: NavigationIcon;
+    icon: string;
 }
 
 export const navLinks: NavLink[] = [
@@ -20,7 +19,7 @@ export const navLinks: NavLink[] = [
         id: 3,
         path: "#whatIDo",
         label: "Work",
-        icon: navigation.about,
+        icon: navigation.work,
     },
     { id: 4, path: "#now", label: "Now", icon: navigation.now },
     {
