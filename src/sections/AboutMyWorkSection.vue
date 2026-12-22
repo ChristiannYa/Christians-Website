@@ -39,8 +39,8 @@ defineProps<{ isDarkMode: boolean }>();
                         <SkillText skill="Go" />, <SkillText skill="PHP" />,
                         and
                         <SkillText skill="NextJs" />
-                        (<SkillText skill="React" />), but I'm most comfortable
-                        with the skills listed above.
+                        (<SkillText skill="React" />), but got the most
+                        comfortable with the skills listed above.
                     </p>
                 </aside>
             </div>
