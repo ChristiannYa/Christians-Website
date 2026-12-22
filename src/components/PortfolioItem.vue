@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PortfolioProject } from "../constants/portfolio";
+import PortfolioVideo from "./PortfolioVideo.vue";
 
 defineProps<{ item: PortfolioProject }>();
 </script>
@@ -7,7 +8,7 @@ defineProps<{ item: PortfolioProject }>();
 <template>
     <div class="portfolio__items__item">
         <div class="flex-col mb-1">
-            <h2 class="title-lg">{{ item.title }}</h2>
+            <h3 class="title-lg">{{ item.title }}</h3>
         </div>
         <div class="portfolio__items__preview">
             <a
@@ -16,7 +17,17 @@ defineProps<{ item: PortfolioProject }>();
                 rel="noopener noreferrer"
                 class="flex-center"
             >
-                <img loading="lazy" :src="item.image" :alt="item.title" />
+                <PortfolioVideo
+                    v-if="item.preview.type === 'video'"
+                    :src="item.preview.src"
+                    :label="item.title"
+                />
+                <img
+                    v-else
+                    loading="lazy"
+                    :src="item.preview.src"
+                    :alt="item.title"
+                />
             </a>
         </div>
         <div class="gap-x-1 flex flex-wrap mt-1">

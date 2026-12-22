@@ -20,7 +20,12 @@
   &__items {
     gap: 1rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+    // At most 4 columns. `auto-fill` keeps the empty ones, so a group with few
+    // projects has cards of the same size as the other groups
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(max(18.75rem, (100% - 3rem) / 4), 1fr)
+    );
 
     @media (max-width: 48rem) {
       overflow-x: scroll;
@@ -46,10 +51,16 @@
       overflow: hidden;
       position: relative;
 
-      img {
+      img,
+      video {
         width: 100%;
         height: 100%;
         transition: transform 0.3s ease;
+      }
+
+      // Holds the space until the video's own size is known
+      video {
+        aspect-ratio: 16 / 10;
       }
 
       @media (min-width: 48rem) {
@@ -68,7 +79,8 @@
           &:hover {
             cursor: pointer;
 
-            img {
+            img,
+            video {
               transform: scale(1.05);
             }
 
