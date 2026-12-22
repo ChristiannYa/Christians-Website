@@ -30,20 +30,22 @@ const copyEmail = async () => {
         <div class="section__child">
             <div class="contact__card card p-4 rounded-2xl">
                 <h2 class="subheading">Contact Me</h2>
-                <p class="paragraph">
+                <p class="paragraph-lg">
                     If there's something I can help you with, don't hesitate to
                     get in touch. I'm always open to hearing what you have in
                     mind!
                 </p>
                 <button
                     type="button"
-                    class="contact__email mt-3"
-                    :aria-label="isCopied ? 'Email copied' : `Copy email ${EMAIL}`"
+                    class="contact__email mt-3 ml-auto"
+                    :aria-label="
+                        isCopied ? 'Email copied' : `Copy email ${EMAIL}`
+                    "
                     @click="copyEmail"
                 >
                     <span class="contact__address">{{ EMAIL }}</span>
                     <span class="contact__copy">
-                        <img :src="copyIcon" alt="" width="16" height="16" />
+                        <img :src="copyIcon" alt="" class="contact__icon" />
                     </span>
                 </button>
             </div>
@@ -70,11 +72,15 @@ const copyEmail = async () => {
 .contact__email {
     --line: color-mix(in srgb, var(--text1-op-full) 15%, transparent);
 
-    max-width: 100%;
-    padding: 4px 4px 4px 14px;
-    gap: 12px;
+    /* The paddings and the copy button scale with this size */
+    font-size: 1rem;
 
-    display: inline-flex;
+    max-width: 100%;
+    padding: 0.25em 0.25em 0.25em 0.875em;
+    gap: 0.75em;
+
+    width: fit-content;
+    display: flex;
     align-items: center;
 
     border: 1px solid var(--line);
@@ -99,13 +105,12 @@ const copyEmail = async () => {
     text-align: left;
 
     font-family: var(--ff-2);
-    font-size: 0.875rem;
 }
 
 /* Round backdrop which holds the copy icon */
 .contact__copy {
-    width: 30px;
-    height: 30px;
+    width: 1.875em;
+    height: 1.875em;
     flex-shrink: 0;
 
     display: flex;
@@ -114,5 +119,10 @@ const copyEmail = async () => {
 
     border-radius: 50%;
     background: var(--line);
+}
+
+.contact__icon {
+    width: 1em;
+    height: 1em;
 }
 </style>
