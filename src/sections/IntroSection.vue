@@ -26,8 +26,7 @@ import { scrollToSection } from "../utils/scrollToSection";
                         </p>
                         <p class="paragraph-lg">
                             During my free time, you'll find me playing chess,
-                            watching a movie or a TV show, or working my way
-                            into
+                            watching a movie or a TV show, or learning
                             <a
                                 href="#now"
                                 class="underline hover:text-acc-1"
