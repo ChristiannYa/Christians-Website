@@ -28,7 +28,7 @@ const copyEmail = async () => {
 <template>
     <div id="contact" class="section min-h-fit pt-14 pb-8 max-md:pt-20">
         <div class="section__child">
-            <div class="screen800 componentBg p-4 rounded-2xl">
+            <div class="contact__card p-4 rounded-2xl">
                 <h2 class="subheading">Contact Me</h2>
                 <p class="paragraph-lg">
                     If you've liked my work, and would like to reach for more
@@ -65,3 +65,10 @@ const copyEmail = async () => {
         </div>
     </div>
 </template>
+
+<style scoped>
+.contact__card {
+    width: min(100%, 800px);
+    background: var(--componentBg-2);
+}
+</style>

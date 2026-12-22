@@ -18,3 +18,10 @@ usePlayInView(useTemplateRef<HTMLVideoElement>("video"));
         playsinline
     />
 </template>
+
+<style scoped>
+/* Holds the space until the video's own size is known */
+video {
+    aspect-ratio: 16 / 10;
+}
+</style>

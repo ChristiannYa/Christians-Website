@@ -37,11 +37,7 @@ defineProps<{ isDarkMode: boolean }>();
                     </h3>
 
                     <ul>
-                        <li
-                            v-for="item in deliverItems"
-                            :key="item.id"
-                            class="paragraph-md"
-                        >
+                        <li v-for="item in deliverItems" :key="item.id">
                             <img
                                 :src="
                                     isDarkMode ? item.iconLight : item.iconDark
@@ -70,3 +66,71 @@ defineProps<{ isDarkMode: boolean }>();
         </div>
     </section>
 </template>
+
+<style scoped>
+.amw {
+    gap: 32px;
+
+    display: flex;
+}
+
+.amw__sectionOne {
+    width: 70%;
+}
+
+.amw__sectionOne ul {
+    padding-top: 12px;
+    gap: 12px 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.amw__sectionOne li {
+    font-family: var(--ff-3);
+    font-size: 1rem;
+    color: var(--text1-op-md);
+
+    display: flex;
+    gap: 0 14px;
+}
+
+.amw__sectionOne li img {
+    width: 20px;
+    aspect-ratio: 1 / 1;
+}
+
+.amw__sectionTwo {
+    width: 30%;
+}
+
+.skillsContainer {
+    width: 100%;
+    margin: 0 auto;
+    padding: 12px;
+
+    gap: 24px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+    .amw {
+        flex-direction: column;
+    }
+
+    .amw__sectionOne,
+    .amw__sectionTwo {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .amw__sectionOne li {
+        width: 100%;
+    }
+}
+</style>

@@ -15,7 +15,7 @@ const { currentIndex, syncCurrentIndex, showPrevious, showNext } = useCarousel(
 
 <template>
     <div class="portfolio">
-        <h2 class="subheading-2 mb-1">{{ group.title }}</h2>
+        <h2 class="portfolio__title mb-1">{{ group.title }}</h2>
         <aside v-if="group.projects.length > 1" class="portfolio__lengthInfo">
             <div class="bg-acc-1 rounded-xl px-2 py-1">
                 <p class="text-white text-xs font-nunito">
@@ -59,3 +59,98 @@ const { currentIndex, syncCurrentIndex, showPrevious, showNext } = useCarousel(
         </div>
     </div>
 </template>
+
+<style scoped>
+.portfolio {
+    position: relative;
+}
+
+.portfolio__title {
+    font-family: var(--ff-3);
+    font-size: 1.6rem;
+    color: var(--acc-1);
+}
+
+.portfolio__lengthInfo {
+    display: none;
+}
+
+.portfolio__items {
+    gap: 1rem;
+    display: grid;
+    /* At most 4 columns. `auto-fill` keeps the empty ones, so a group with few
+       projects has cards of the same size as the other groups */
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(max(18.75rem, (100% - 3rem) / 4), 1fr)
+    );
+}
+
+.portfolio__ctrlBtns {
+    display: none;
+}
+
+.portfolio__ctrlBtn {
+    background: var(--acc-1);
+    border-radius: 100%;
+    width: 2rem;
+    height: 2rem;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.portfolio__ctrlBtn:hover img {
+    transition: transform 0.5s ease;
+}
+
+.portfolio__ctrlBtn:first-child:hover img {
+    transform: rotate(-10deg);
+}
+
+.portfolio__ctrlBtn:last-child:hover img {
+    transform: rotate(10deg);
+}
+
+@media (max-width: 48rem) {
+    .portfolio__lengthInfo {
+        width: 100%;
+
+        display: flex;
+        justify-content: end;
+        align-items: center;
+
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .portfolio__items {
+        overflow-x: scroll;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+
+        gap: 0 2rem;
+        display: flex;
+    }
+
+    .portfolio__items::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* Only for devices that support hover */
+@media (max-width: 48rem) and (hover: hover) {
+    .portfolio__ctrlBtns {
+        width: 100%;
+        margin-top: 1rem;
+        column-gap: 1rem;
+
+        display: flex;
+    }
+}
+</style>

@@ -1,7 +1,7 @@
 # Christianwebdev
 
-My portfolio website, built with Vue 3, TypeScript, Vite, Tailwind CSS and
-Sass.
+My portfolio website, built with Vue 3, TypeScript, Vite and Tailwind
+CSS.
 
 ## Scripts
 

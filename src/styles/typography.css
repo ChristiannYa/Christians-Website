@@ -1,0 +1,20 @@
+.paragraph-lg {
+    /* Intro paragraph */
+    font-family: var(--ff-3);
+    font-size: 1.2rem;
+    color: var(--text1-op-full);
+}
+
+.paragraph {
+    /* Normal paragraphs */
+    font-family: var(--ff-3);
+    font-size: 1rem;
+    color: var(--text1-op-full);
+}
+
+.subheading {
+    /* Section-heading */
+    font-family: var(--ff-1);
+    font-size: 1.8rem;
+    @apply text-acc-1;
+}

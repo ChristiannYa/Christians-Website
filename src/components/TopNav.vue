@@ -38,7 +38,7 @@ const links = computed(() =>
     <header ref="topnav" class="topnav">
         <div class="topnav__content">
             <ToggleThemeBtn v-model="isDarkMode" />
-            <nav class="topnav__links flex-center gap-x-4">
+            <nav class="topnav__links">
                 <a
                     v-for="link in links"
                     :key="link.id"
@@ -62,3 +62,86 @@ const links = computed(() =>
         </div>
     </header>
 </template>
+
+<style scoped>
+.topnav {
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: fixed;
+    z-index: 10;
+}
+
+.topnav__content {
+    padding: 0px 52px;
+    gap: 16px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.topnav__links {
+    gap: 18px 16px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.topnav__link {
+    width: 67px;
+    font-family: var(--ff-3);
+    font-weight: 600;
+    color: var(--link-color);
+    text-align: center;
+    transition: color 0.2s ease;
+}
+
+@media (min-width: 768px) {
+    .topnav__link:hover {
+        color: var(--hover-link-color);
+    }
+}
+
+.topnav__link.active {
+    color: var(--hover-link-active);
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .topnav {
+        width: 100%;
+        height: fit-content;
+        margin-top: 12px;
+    }
+
+    .topnav__content {
+        background: var(--componentBg-2);
+        backdrop-filter: blur(2.5px);
+        -webkit-backdrop-filter: blur(2.5px);
+        border-radius: 12px;
+
+        width: 90%;
+        padding: 8px;
+
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .topnav__links {
+        flex-direction: row;
+        padding: 4px 0;
+    }
+
+    .topnav__link {
+        width: fit-content;
+    }
+}
+</style>
