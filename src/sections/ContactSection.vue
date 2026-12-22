@@ -28,7 +28,7 @@ const copyEmail = async () => {
 <template>
     <div id="contact" class="section min-h-fit pt-14 pb-8 max-md:pt-20">
         <div class="section__child">
-            <div class="contact__card card p-4 rounded-2xl">
+            <div class="contact__content">
                 <h2 class="subheading">Contact Me</h2>
                 <p class="paragraph-lg">
                     If there's something I can help you with, don't hesitate to
@@ -50,7 +50,7 @@ const copyEmail = async () => {
                 </button>
             </div>
 
-            <div class="flex flex-col mt-12">
+            <div class="contact__footer flex flex-col mt-8 pt-6">
                 <p class="paragraph text-sm">
                     ©{{ START_YEAR }}
                     <template v-if="currentYear > START_YEAR">
@@ -65,8 +65,15 @@ const copyEmail = async () => {
 </template>
 
 <style scoped>
-.contact__card {
+.contact__content,
+.contact__footer {
     width: min(100%, 800px);
+}
+
+/* Divider between the section and the footer */
+.contact__footer {
+    border-top: 1px dashed
+        color-mix(in srgb, var(--text1-op-full) 40%, transparent);
 }
 
 .contact__email {
