@@ -17,16 +17,16 @@ import { scrollToSection } from "../utils/scrollToSection";
                 </h1>
                 <div class="w-[400px] max-md:w-full flexcol gap-y-1">
                     <p class="paragraph-lg leading-tight font-bold">
-                        Full-Stack Web & Android App Developer
+                        Software Developer
                     </p>
                     <div class="space-y-1">
                         <p class="paragraph-lg">
-                            I build visually engaging websites and Android apps
-                            with a focus on simplicity, elegance, and quality.
+                            I enjoy building software that is simple, unique,
+                            and well made.
                         </p>
                         <p class="paragraph-lg">
-                            Outside of web-app development, you'll find me
-                            playing chess, watching movie or a TV show.
+                            Outside of writing code, you'll find me playing
+                            chess, or watching a movie or a TV show.
                         </p>
                         <p class="paragraph intro__location">
                             Based in houston, tx
