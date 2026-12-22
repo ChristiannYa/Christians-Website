@@ -7,6 +7,27 @@ const props = defineProps<{
     isDarkMode: boolean;
 }>();
 
+// The logo color also paints the emblem
+const BADGE_COLORS: Record<
+    "dark" | "light",
+    { bg: string; label: string; logo: string }
+> = {
+    dark: {
+        bg: "#a3a6b0",
+        label: "#242938",
+        logo: "#242938",
+    },
+    light: {
+        bg: "#242938",
+        label: "#d4d4d8",
+        logo: "#ffffff",
+    },
+};
+
+const colors = computed(() =>
+    props.isDarkMode ? BADGE_COLORS.dark : BADGE_COLORS.light,
+);
+
 // Gradient stops which spread the colors over the element, between the edges
 const accentStops = computed(() => {
     const [first, ...rest] = props.skill.accents;
@@ -22,25 +43,27 @@ const accentStops = computed(() => {
 
 <template>
     <span
-        class="skillBadge relative inline-flex items-center pr-4 max-[769px]:text-sm rounded-xl cursor-default"
-        :class="
-            isDarkMode
-                ? 'bg-[#d4d4d8] text-[#242938]'
-                : 'bg-[#242938] text-[#d4d4d8]'
-        "
+        class="skillBadge relative inline-flex items-center pr-4
+            max-[769px]:text-sm rounded-xl cursor-default"
         :style="{
+            backgroundColor: colors.bg,
+            color: colors.label,
             '--accent-stops': accentStops,
         }"
     >
         <!-- The logo is a mask, so that it can be painted like the name -->
         <span
-            class="skillBadge__icon skillBadge__paint w-14 h-14 max-[769px]:w-10 max-[769px]:h-10"
-            :class="isDarkMode ? 'text-[#242938]' : 'text-white'"
-            :style="{ '--icon': `url(&quot;${skill.icon}&quot;)` }"
+            class="skillBadge__icon skillBadge__paint w-14 h-14
+                max-[769px]:w-10 max-[769px]:h-10"
+            :style="{
+                '--icon': `url(&quot;${skill.icon}&quot;)`,
+                color: colors.logo,
+            }"
         />
         <!-- The italic is the cursive style of Victor Mono -->
         <span
-            class="skillBadge__label skillBadge__paint font-[family-name:var(--ff-4)] italic font-semibold"
+            class="skillBadge__label skillBadge__paint
+                font-[family-name:var(--ff-4)] italic font-semibold"
         >
             {{ skill.label }}
         </span>
@@ -51,8 +74,10 @@ const accentStops = computed(() => {
         >
             <span
                 class="skillBadge__emblem skillBadge__paint block w-4 h-4"
-                :class="isDarkMode ? 'text-[#242938]' : 'text-white'"
-                :style="{ '--icon': `url(&quot;${skill.emblem}&quot;)` }"
+                :style="{
+                    '--icon': `url(&quot;${skill.emblem}&quot;)`,
+                    color: colors.logo,
+                }"
             />
         </span>
     </span>
