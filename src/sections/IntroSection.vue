@@ -22,7 +22,7 @@ import { scrollToSection } from "../utils/scrollToSection";
                     <div class="space-y-1">
                         <p class="paragraph-lg">
                             I enjoy building software that is simple, unique,
-                            and well made.
+                            and well done.
                         </p>
                         <p class="paragraph-lg">
                             During my free time, you'll find me playing chess,
@@ -36,11 +36,12 @@ import { scrollToSection } from "../utils/scrollToSection";
                             >.
                         </p>
                     </div>
-                    <div class="flex flex-col items-end gap-3 mt-6 max-md:mb-6">
+                    <div
+                        class="flex flex-col items-end gap-3 mt-6 max-md:mb-6"
+                    >
                         <div
                             class="overflow-hidden rounded-full w-[250px]
-                                aspect-square max-md:w-[200px]
-                                mt-0.5 shrink-0"
+                                aspect-square max-md:w-[200px] mt-0.5 shrink-0"
                         >
                             <img
                                 :src="christian"
