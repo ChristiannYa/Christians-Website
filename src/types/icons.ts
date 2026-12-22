@@ -6,8 +6,3 @@ export interface ThemedIcon {
 export interface NavigationIcon extends ThemedIcon {
     active: string;
 }
-
-export interface HoverableIcon extends ThemedIcon {
-    darkHover: string;
-    lightHover: string;
-}

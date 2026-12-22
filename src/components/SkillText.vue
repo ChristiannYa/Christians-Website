@@ -5,7 +5,7 @@ defineProps<{ skill: SkillName }>();
 </script>
 
 <template>
-    <span class="skillText" :style="{ '--accent': skillAccents[skill] }">
+    <span class="skillText" :style="{ '--accent': skillAccents[skill][0] }">
         <slot>{{ skill }}</slot>
     </span>
 </template>
