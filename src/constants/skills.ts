@@ -40,6 +40,11 @@ export const skillGroups: SkillGroup[] = [
                 accents: skillAccents.SQL,
                 icon: skills.sql,
             },
+            {
+                label: "Lua",
+                accents: skillAccents.Lua,
+                icon: skills.lua,
+            },
         ],
     },
     {

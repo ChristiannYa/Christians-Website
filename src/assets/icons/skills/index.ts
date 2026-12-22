@@ -1,4 +1,5 @@
 import kotlin from "./kotlin-icon.svg";
+import lua from "./lua-icon.svg";
 import rust from "./rust-icon.svg";
 import sql from "./sql-icon.svg";
 import ts from "./ts-icon.svg";
@@ -15,6 +16,7 @@ import blender from "./blender-icon.svg";
 
 export const skills = {
   kotlin,
+  lua,
   rust,
   sql,
   ts,

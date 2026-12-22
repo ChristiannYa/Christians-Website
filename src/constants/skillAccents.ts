@@ -17,6 +17,7 @@ export const skillAccents = {
     CachyOS: ["#00CCFF", "#00AA88"],
     Godot: ["#478CBF"],
     Blender: ["#E87D0D", "#265787"],
+    Lua: ["#3F51D1", "#5B9BD5"],
 };
 
 export type SkillName = keyof typeof skillAccents;
