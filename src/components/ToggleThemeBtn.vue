@@ -36,7 +36,7 @@ const isDarkMode = defineModel<boolean>({ required: true });
     flex-shrink: 0;
 
     border-radius: 9999px;
-    background: color-mix(in srgb, var(--text1-op-full) 10%, transparent);
+    background: var(--toggle-track);
 }
 
 .themeToggle__knob {
