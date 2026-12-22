@@ -122,7 +122,8 @@ const links = computed(() =>
     .topnav {
         width: 100%;
         height: fit-content;
-        margin-top: 12px;
+        /* Evens out the space above the bar and below it, to the intro */
+        margin-top: 15px;
         padding-left: 0;
     }
 
