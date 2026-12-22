@@ -35,7 +35,7 @@ const copyEmail = async () => {
                 <h2 class="subheading">Contact Me</h2>
                 <p class="paragraph-lg">
                     If there's something I can help you with, don't hesitate to
-                    get in touch. I'm always open to hearing what you have in
+                    get in touch. I'm always open to hear what you have in
                     mind!
                 </p>
                 <div class="flex flex-col items-end gap-2 mt-3">
