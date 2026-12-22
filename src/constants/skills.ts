@@ -76,6 +76,11 @@ export const skillGroups: SkillGroup[] = [
                 accents: skillAccents.Kitty,
                 icon: skills.kitty,
             },
+            {
+                label: "PostgreSQL",
+                accents: skillAccents.PostgreSQL,
+                icon: skills.psql,
+            },
         ],
     },
 ];
