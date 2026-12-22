@@ -26,7 +26,7 @@ const { currentIndex, syncCurrentIndex, showPrevious, showNext } = useCarousel(
         <div ref="items" class="portfolio__items" @scroll="syncCurrentIndex">
             <PortfolioItem
                 v-for="project in group.projects"
-                :key="project.id"
+                :key="project.title"
                 :item="project"
             />
         </div>
