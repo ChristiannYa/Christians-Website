@@ -24,8 +24,10 @@ defineProps<{ isDarkMode: boolean }>();
                             <SkillText skill="TypeScript" /> for interfaces,
                             <SkillText skill="Express" />
                             for simple and quick APIs,
-                            <SkillText skill="Kotlin" /> for Android, and
-                            <SkillText skill="PostgreSQL" /> for databases.
+                            <SkillText skill="Kotlin" /> for Android,
+                            <SkillText skill="PostgreSQL" /> for databases, and
+                            <SkillText skill="Lua" /> for configuring
+                            <SkillText skill="Neovim" />, my main code editor.
                         </p>
                     </div>
                 </div>
