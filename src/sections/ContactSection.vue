@@ -36,7 +36,7 @@ const copyEmail = async () => {
                     get in touch. I'm always open to hearing what you have in
                     mind!
                 </p>
-                <div class="flex flex-wrap justify-end gap-2 mt-3">
+                <div class="flex flex-col items-end gap-2 mt-3">
                     <a
                         class="contact__pill"
                         :href="GITHUB_URL"
