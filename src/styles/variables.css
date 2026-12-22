@@ -26,9 +26,6 @@
 
     /* How much of its accent a skill name keeps, the rest is text color */
     --accent-strength: 92%;
-
-    /* Track of the theme switch */
-    --toggle-track: color-mix(in srgb, #070808 22%, transparent);
 }
 
 [data-theme="dark"] {
@@ -45,8 +42,6 @@
     --componentBg-2: #101010;
 
     --accent-strength: 80%;
-
-    --toggle-track: color-mix(in srgb, #b4b4b8 10%, transparent);
 }
 
 body {

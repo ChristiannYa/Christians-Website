@@ -32,11 +32,11 @@ const isDarkMode = defineModel<boolean>({ required: true });
     /* As wide as the nav links below */
     align-self: stretch;
     height: 30px;
-    padding: 3px;
+    padding: 2px;
     flex-shrink: 0;
 
     border-radius: 9999px;
-    background: var(--toggle-track);
+    border: 1px solid var(--link-color);
 }
 
 .themeToggle__knob {
@@ -47,7 +47,7 @@ const isDarkMode = defineModel<boolean>({ required: true });
     justify-content: center;
     align-items: center;
 
-    color: var(--acc-1);
+    color: var(--link-color);
     transition: margin-left 0.3s ease;
 }
 
