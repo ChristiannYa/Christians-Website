@@ -49,14 +49,14 @@ const copyEmail = async () => {
             </div>
 
             <div class="flex flex-col mt-12">
-                <p class="paragraph-lg">
+                <p class="paragraph text-sm">
                     ©{{ START_YEAR }}
                     <template v-if="currentYear > START_YEAR">
                         - ©{{ currentYear }}
                     </template>
                 </p>
-                <p class="paragraph-lg">Christianwebdev</p>
-                <p class="paragraph-lg">All rights reserved</p>
+                <p class="paragraph text-sm">Christianwebdev</p>
+                <p class="paragraph text-sm">All rights reserved</p>
             </div>
         </div>
     </div>
