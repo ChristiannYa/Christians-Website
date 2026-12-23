@@ -13,7 +13,7 @@ import { scrollToSection } from "../utils/scrollToSection";
         <div class="section__child flex max-md:flex-col max-md:space-y-6">
             <div>
                 <h1 class="text-acc-1 font-robot text-4xl mb-1">
-                    Hi I am christian
+                    Christian Lopez
                 </h1>
                 <div class="w-[400px] max-md:w-full flexcol gap-y-1">
                     <p class="paragraph-lg leading-tight font-bold">
