@@ -87,6 +87,11 @@ export const skillGroups: SkillGroup[] = [
                 icon: skills.kitty,
             },
             {
+                label: "Zsh",
+                accents: skillAccents.Zsh,
+                icon: skills.zsh,
+            },
+            {
                 label: "PostgreSQL",
                 accents: skillAccents.PostgreSQL,
                 icon: skills.psql,

@@ -7,6 +7,7 @@ import tw from "./tw-icon.svg";
 import vue from "./vue-icon.svg";
 import neovim from "./neovim-icon.svg";
 import kitty from "./kitty-icon.svg";
+import zsh from "./zsh-icon.svg";
 import cachyos from "./cachyos-icon.svg";
 import tux from "./tux-icon.svg";
 import psql from "./psql-icon.svg";
@@ -24,6 +25,7 @@ export const skills = {
   vue,
   neovim,
   kitty,
+  zsh,
   cachyos,
   tux,
   psql,

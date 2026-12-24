@@ -14,6 +14,7 @@ export const skillAccents = {
     Vue: ["#41B883", "#35495E"],
     Neovim: ["#57A143", "#16B0ED"],
     Kitty: ["#C9A06A"],
+    Zsh: ["#F15A24"],
     CachyOS: ["#00CCFF", "#00AA88"],
     Godot: ["#478CBF"],
     Blender: ["#E87D0D", "#265787"],
