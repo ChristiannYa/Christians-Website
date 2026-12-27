@@ -104,10 +104,9 @@ const webApps = [csvis];
 const websites = [
     vadasStudio,
     tgPhotography,
-    hauteBridalGlam,
-    primeBuilders,
     aluweldz,
-    //
+    primeBuilders,
+    hauteBridalGlam,
 ];
 
 export const portfolioGroups: PortfolioGroup[] = [
