@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import TopNav from "./components/TopNav.vue";
 import { useTheme } from "./composables/useTheme";
-import AboutMyWorkSection from "./sections/AboutMyWorkSection.vue";
-import ContactSection from "./sections/ContactSection.vue";
-import IntroSection from "./sections/IntroSection.vue";
-import NowSection from "./sections/NowSection.vue";
-import PortfolioSection from "./sections/PortfolioSection.vue";
+import AboutMyWorkSection from "./sections/about/AboutMyWorkSection.vue";
+import ContactSection from "./sections/contact/ContactSection.vue";
+import IntroSection from "./sections/intro/IntroSection.vue";
+import NowSection from "./sections/now/NowSection.vue";
+import PortfolioSection from "./sections/portfolio/PortfolioSection.vue";
 
 const isDarkMode = useTheme();
 </script>

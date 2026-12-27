@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type { PortfolioProject } from "../constants/portfolio";
+import SkillText from "../../components/SkillText.vue";
+import type { PortfolioProject } from "../../constants/portfolio";
 import PortfolioVideo from "./PortfolioVideo.vue";
-import SkillText from "./SkillText.vue";
 
 defineProps<{ item: PortfolioProject }>();
 </script>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import SkillGroups from "../components/SkillGroups.vue";
-import SkillText from "../components/SkillText.vue";
+import SkillText from "../../components/SkillText.vue";
+import SkillGroups from "./SkillGroups.vue";
 
 defineProps<{ isDarkMode: boolean }>();
 </script>

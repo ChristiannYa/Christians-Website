@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
-import { usePlayInView } from "../composables/usePlayInView";
+import { usePlayInView } from "../../composables/usePlayInView";
 
 defineProps<{ src: string; label: string }>();
 

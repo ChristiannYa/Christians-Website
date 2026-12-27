@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import SkillIcon from "../components/SkillIcon.vue";
-import SkillText from "../components/SkillText.vue";
-import { currentSkills } from "../constants/skills";
-import { scrollToSection } from "../utils/scrollToSection";
+import SkillIcon from "../../components/SkillIcon.vue";
+import SkillText from "../../components/SkillText.vue";
+import { currentSkills } from "../../constants/skills";
+import { scrollToSection } from "../../utils/scrollToSection";
 
 defineProps<{ isDarkMode: boolean }>();
 </script>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
-import { controls } from "../assets/icons";
-import { useCarousel } from "../composables/useCarousel";
-import type { PortfolioGroup } from "../constants/portfolio";
+import { controls } from "../../assets/icons";
+import { useCarousel } from "../../composables/useCarousel";
+import type { PortfolioGroup } from "../../constants/portfolio";
 import PortfolioItem from "./PortfolioItem.vue";
 
 const props = defineProps<{ group: PortfolioGroup }>();

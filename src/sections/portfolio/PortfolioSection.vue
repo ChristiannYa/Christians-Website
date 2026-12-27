@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import PortfolioGroup from "../components/PortfolioGroup.vue";
-import { portfolioGroups } from "../constants/portfolio";
+import { portfolioGroups } from "../../constants/portfolio";
+import PortfolioGroup from "./PortfolioGroup.vue";
 </script>
 
 <template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { miscellaneous, socials } from "../assets/icons";
-import { copyText } from "../utils/copyText";
+import { miscellaneous, socials } from "../../assets/icons";
+import { copyText } from "../../utils/copyText";
 
 const props = defineProps<{ isDarkMode: boolean }>();
 

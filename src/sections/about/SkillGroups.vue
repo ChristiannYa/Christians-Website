@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { skillGroups } from "../constants/skills";
-import SkillIcon from "./SkillIcon.vue";
+import SkillIcon from "../../components/SkillIcon.vue";
+import { skillGroups } from "../../constants/skills";
 
 defineProps<{ isDarkMode: boolean }>();
 </script>

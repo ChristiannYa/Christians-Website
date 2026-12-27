@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { christian } from "../assets/images";
-import ScrollDownMouse from "../components/ScrollDownMouse.vue";
-import { scrollToSection } from "../utils/scrollToSection";
+import { christian } from "../../assets/images";
+import { scrollToSection } from "../../utils/scrollToSection";
+import ScrollDownMouse from "./ScrollDownMouse.vue";
 </script>
 
 <template>
