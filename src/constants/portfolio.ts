@@ -71,6 +71,20 @@ const vadasStudio: PortfolioProject = {
     link: "https://vadas3dstudio.vercel.app/",
 };
 
+const aluweldz: PortfolioProject = {
+    title: "Aluweldz",
+    preview: { type: "image", src: portfolioImages.aluweldz },
+    tools: [
+        { id: 1, skill: "Express" },
+        { id: 2, skill: "Vue" },
+        { id: 3, skill: "TypeScript" },
+    ],
+    desc: "Aluminum welding business in Houston, Texas. Bilingual website\
+           with a video hero, service galleries, light and dark themes,\
+           and a contact form",
+    link: "https://www.aluweldz.com/",
+};
+
 const csvis: PortfolioProject = {
     title: "CSVIS",
     preview: { type: "video", src: portfolioVideos.csvis },
@@ -92,6 +106,7 @@ const websites = [
     tgPhotography,
     hauteBridalGlam,
     primeBuilders,
+    aluweldz,
     //
 ];
 
