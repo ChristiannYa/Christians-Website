@@ -1,13 +1,12 @@
 <script setup lang="ts">
 import { skillGroups } from "../constants/skills";
 import SkillIcon from "./SkillIcon.vue";
-import SkillSweep from "./SkillSweep.vue";
 
 defineProps<{ isDarkMode: boolean }>();
 </script>
 
 <template>
-    <SkillSweep class="skillGroups">
+    <div class="skillGroups">
         <div v-for="group in skillGroups" :key="group.title" class="skillGroup">
             <h4 class="text-center font-semibold">{{ group.title }}</h4>
             <div class="skillsContainer">
@@ -19,7 +18,7 @@ defineProps<{ isDarkMode: boolean }>();
                 />
             </div>
         </div>
-    </SkillSweep>
+    </div>
 </template>
 
 <style scoped>

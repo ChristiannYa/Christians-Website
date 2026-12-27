@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import SkillIcon from "../components/SkillIcon.vue";
-import SkillSweep from "../components/SkillSweep.vue";
 import SkillText from "../components/SkillText.vue";
 import { currentSkills } from "../constants/skills";
 import { scrollToSection } from "../utils/scrollToSection";
@@ -24,14 +23,14 @@ defineProps<{ isDarkMode: boolean }>();
                     and picking up <SkillText skill="Blender" />.
                 </p>
 
-                <SkillSweep class="now__skills">
+                <div class="now__skills">
                     <SkillIcon
                         v-for="skill in currentSkills"
                         :key="skill.label"
                         :skill="skill"
                         :is-dark-mode="isDarkMode"
                     />
-                </SkillSweep>
+                </div>
 
                 <h2 class="paragraph-lg font-semibold">
                     I'm open for some help with

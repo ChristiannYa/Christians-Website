@@ -28,17 +28,24 @@ const colors = computed(() =>
     props.isDarkMode ? BADGE_COLORS.dark : BADGE_COLORS.light,
 );
 
-// Gradient stops which spread the colors over the element, between the edges
+// Gradient stops which spread the colors over the element, each one blended
+// with the base color. A gradient needs at least two of them, so a single
+// color is repeated
 const accentStops = computed(() => {
     const [first, ...rest] = props.skill.accents;
-    const last = rest.pop() ?? first;
 
-    return [
-        `${first} var(--edge)`,
-        ...rest,
-        `${last} calc(100% - var(--edge))`,
-    ].join(", ");
+    return [first, ...(rest.length ? rest : [first])]
+        .map(
+            (accent) =>
+                `color-mix(in srgb, currentColor var(--accent-cover), ${accent})`,
+        )
+        .join(", ");
 });
+
+// Every badge has its own pace and starting point, so that they light up at
+// random. The negative delay starts the animation partway through
+const highlightDuration = 5 + Math.random() * 5;
+const highlightDelay = -Math.random() * highlightDuration;
 </script>
 
 <template>
@@ -49,6 +56,8 @@ const accentStops = computed(() => {
             backgroundColor: colors.bg,
             color: colors.label,
             '--accent-stops': accentStops,
+            '--highlight-duration': `${highlightDuration}s`,
+            '--highlight-delay': `${highlightDelay}s`,
         }"
     >
         <!-- The logo is a mask, so that it can be painted like the name -->
@@ -84,28 +93,40 @@ const accentStops = computed(() => {
 </template>
 
 <style scoped>
+/* How much of the accent colors is hidden by the base color. Registered so that
+ * it can be animated, and inherited by the painted elements */
+@property --accent-cover {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 100%;
+}
+
 .skillBadge {
-    /* Soft edges of the color band */
-    --edge: 6ch;
+    animation: highlight var(--highlight-duration) ease-in-out
+        var(--highlight-delay) infinite;
+}
+
+@keyframes highlight {
+    0%,
+    60%,
+    100% {
+        --accent-cover: 100%;
+    }
+
+    75%,
+    85% {
+        --accent-cover: 0%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skillBadge {
+        animation: none;
+    }
 }
 
 .skillBadge__paint {
-    background-color: currentColor;
-    background-image: linear-gradient(
-        90deg,
-        transparent,
-        var(--accent-stops),
-        transparent
-    );
-    background-repeat: no-repeat;
-    background-size: var(--band) 100%;
-    /* The band goes from just left of the container to just right of it, and
-     * --x places the element's slice of that sweep */
-    background-position: calc(
-            var(--sweep-progress) * (var(--sweep-width, 0px) + var(--band)) -
-                var(--band) - var(--x, 0px)
-        )
-        0;
+    background-image: linear-gradient(90deg, var(--accent-stops));
 }
 
 .skillBadge__icon,
@@ -114,7 +135,7 @@ const accentStops = computed(() => {
 }
 
 .skillBadge__label {
-    /* The text is painted by the background so that the band can cross it */
+    /* The text is painted by the background so that it can show a gradient */
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
