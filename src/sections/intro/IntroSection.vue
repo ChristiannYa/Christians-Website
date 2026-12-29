@@ -21,22 +21,18 @@ import ScrollDownMouse from "./ScrollDownMouse.vue";
                     </p>
                     <div class="space-y-1">
                         <p class="paragraph-lg">
-                            I build websites for businesses, and custom
-                            software designed around what you need.
+                            I build websites and custom software for
+                            businesses. My focus is on simplicity, originality,
+                            and solid craftsmanship.
                         </p>
                         <p class="paragraph-lg">
-                            I enjoy building software that is simple, unique,
-                            and well done.
-                        </p>
-                        <p class="paragraph-lg">
-                            During my free time, you'll find me playing chess,
-                            watching a movie or a TV show, or learning
+                            Off-screen, I'm into chess, movies, and learning
                             <a
                                 href="#now"
                                 class="underline hover:text-acc-1"
                                 @click.prevent="scrollToSection('now')"
                             >
-                                game development</a
+                                game dev</a
                             >.
                         </p>
                     </div>
