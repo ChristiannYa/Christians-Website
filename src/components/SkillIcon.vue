@@ -7,45 +7,15 @@ const props = defineProps<{
     isDarkMode: boolean;
 }>();
 
-// The logo color also paints the emblem
-const BADGE_COLORS: Record<
-    "dark" | "light",
-    { bg: string; label: string; logo: string }
-> = {
-    dark: {
-        bg: "#a3a6b0",
-        label: "#242938",
-        logo: "#242938",
-    },
-    light: {
-        bg: "#242938",
-        label: "#d4d4d8",
-        logo: "#ffffff",
-    },
-};
+const backgroundColor = computed(() => (props.isDarkMode ? "" : ""));
 
-const colors = computed(() =>
-    props.isDarkMode ? BADGE_COLORS.dark : BADGE_COLORS.light,
-);
-
-// Gradient stops which spread the colors over the element, each one blended
-// with the base color. A gradient needs at least two of them, so a single
-// color is repeated
+// Gradient stops which spread the colors over the element. A gradient needs at
+// least two of them, so a single color is repeated
 const accentStops = computed(() => {
     const [first, ...rest] = props.skill.accents;
 
-    return [first, ...(rest.length ? rest : [first])]
-        .map(
-            (accent) =>
-                `color-mix(in srgb, currentColor var(--accent-cover), ${accent})`,
-        )
-        .join(", ");
+    return [first, ...(rest.length ? rest : [first])].join(", ");
 });
-
-// Every badge has its own pace and starting point, so that they light up at
-// random. The negative delay starts the animation partway through
-const highlightDuration = 5 + Math.random() * 5;
-const highlightDelay = -Math.random() * highlightDuration;
 </script>
 
 <template>
@@ -53,21 +23,15 @@ const highlightDelay = -Math.random() * highlightDuration;
         class="skillBadge relative inline-flex items-center pr-4
             max-[769px]:text-sm rounded-xl cursor-default"
         :style="{
-            backgroundColor: colors.bg,
-            color: colors.label,
+            backgroundColor,
             '--accent-stops': accentStops,
-            '--highlight-duration': `${highlightDuration}s`,
-            '--highlight-delay': `${highlightDelay}s`,
         }"
     >
         <!-- The logo is a mask, so that it can be painted like the name -->
         <span
             class="skillBadge__icon skillBadge__paint w-14 h-14
                 max-[769px]:w-10 max-[769px]:h-10"
-            :style="{
-                '--icon': `url(&quot;${skill.icon}&quot;)`,
-                color: colors.logo,
-            }"
+            :style="{ '--icon': `url(&quot;${skill.icon}&quot;)` }"
         />
         <!-- The italic is the cursive style of Victor Mono -->
         <span
@@ -83,48 +47,13 @@ const highlightDelay = -Math.random() * highlightDuration;
         >
             <span
                 class="skillBadge__emblem skillBadge__paint block w-4 h-4"
-                :style="{
-                    '--icon': `url(&quot;${skill.emblem}&quot;)`,
-                    color: colors.logo,
-                }"
+                :style="{ '--icon': `url(&quot;${skill.emblem}&quot;)` }"
             />
         </span>
     </span>
 </template>
 
 <style scoped>
-/* How much of the accent colors is hidden by the base color. Registered so that
- * it can be animated, and inherited by the painted elements */
-@property --accent-cover {
-    syntax: "<percentage>";
-    inherits: true;
-    initial-value: 100%;
-}
-
-.skillBadge {
-    animation: highlight var(--highlight-duration) ease-in-out
-        var(--highlight-delay) infinite;
-}
-
-@keyframes highlight {
-    0%,
-    60%,
-    100% {
-        --accent-cover: 100%;
-    }
-
-    75%,
-    85% {
-        --accent-cover: 0%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .skillBadge {
-        animation: none;
-    }
-}
-
 .skillBadge__paint {
     background-image: linear-gradient(90deg, var(--accent-stops));
 }

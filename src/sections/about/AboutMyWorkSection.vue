@@ -18,7 +18,9 @@ defineProps<{ isDarkMode: boolean }>();
                             <b>reliable</b> and easy to use. I work across the
                             whole project, from interface design to application
                             logic and data.
-                            <br />
+                        </p>
+                        <br />
+                        <p>
                             My go-to tools are
                             <SkillText skill="Vue" /> with
                             <SkillText skill="TypeScript" /> for interfaces,
