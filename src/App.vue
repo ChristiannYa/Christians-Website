@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useTemplateRef } from "vue";
 import TopNav from "./components/TopNav.vue";
 import { useTheme } from "./composables/useTheme";
 import AboutMyWorkSection from "./sections/about/AboutMyWorkSection.vue";
@@ -8,6 +9,7 @@ import NowSection from "./sections/now/NowSection.vue";
 import PortfolioSection from "./sections/portfolio/PortfolioSection.vue";
 
 const isDarkMode = useTheme();
+const contact = useTemplateRef("contact");
 </script>
 
 <template>
@@ -16,7 +18,10 @@ const isDarkMode = useTheme();
         <IntroSection />
         <PortfolioSection />
         <AboutMyWorkSection :is-dark-mode="isDarkMode" />
-        <NowSection :is-dark-mode="isDarkMode" />
-        <ContactSection :is-dark-mode="isDarkMode" />
+        <NowSection
+            :is-dark-mode="isDarkMode"
+            @join="contact?.highlightPills()"
+        />
+        <ContactSection ref="contact" :is-dark-mode="isDarkMode" />
     </div>
 </template>

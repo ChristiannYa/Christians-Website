@@ -5,6 +5,12 @@ import { currentSkills } from "../../constants/skills";
 import { scrollToSection } from "../../utils/scrollToSection";
 
 defineProps<{ isDarkMode: boolean }>();
+const emit = defineEmits<{ join: [] }>();
+
+const goToContact = () => {
+    scrollToSection("contact");
+    emit("join");
+};
 </script>
 
 <template>
@@ -44,7 +50,7 @@ defineProps<{ isDarkMode: boolean }>();
                     <a
                         href="#contact"
                         class="underline hover:text-acc-1"
-                        @click.prevent="scrollToSection('contact')"
+                        @click.prevent="goToContact"
                     >
                         Want to join in?
                     </a>

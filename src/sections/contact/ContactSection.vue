@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, ref, useTemplateRef } from "vue";
 import { miscellaneous, socials } from "../../assets/icons";
 import { copyText } from "../../utils/copyText";
+import { onceInView } from "../../utils/onceInView";
+import BorderTrail from "./BorderTrail.vue";
 
 const props = defineProps<{ isDarkMode: boolean }>();
 
@@ -13,6 +15,9 @@ const COPIED_FEEDBACK_MS = 6000;
 
 const currentYear = new Date().getFullYear();
 const isCopied = ref(false);
+
+const pills = useTemplateRef<HTMLElement>("pills");
+const isHighlighted = ref(false);
 
 const copyIcon = computed(() => {
     const { checkMark, copy } = miscellaneous;
@@ -27,6 +32,14 @@ const copyEmail = async () => {
     isCopied.value = true;
     setTimeout(() => (isCopied.value = false), COPIED_FEEDBACK_MS);
 };
+
+const highlightPills = () => {
+    if (!pills.value) return;
+
+    onceInView(pills.value, () => (isHighlighted.value = true));
+};
+
+defineExpose({ highlightPills });
 </script>
 
 <template>
@@ -39,7 +52,7 @@ const copyEmail = async () => {
                     get in touch. I'm always open to hear what you have in
                     mind!
                 </p>
-                <div class="flex flex-col items-end gap-2 mt-3">
+                <div ref="pills" class="flex flex-col items-end gap-2 mt-3">
                     <a
                         class="contact__pill"
                         :href="GITHUB_URL"
@@ -58,6 +71,10 @@ const copyEmail = async () => {
                                 class="contact__icon"
                             />
                         </span>
+                        <BorderTrail
+                            v-if="isHighlighted"
+                            @animationend="isHighlighted = false"
+                        />
                     </a>
                     <button
                         type="button"
@@ -75,6 +92,10 @@ const copyEmail = async () => {
                                 class="contact__icon"
                             />
                         </span>
+                        <BorderTrail
+                            v-if="isHighlighted"
+                            @animationend="isHighlighted = false"
+                        />
                     </button>
                 </div>
             </div>
@@ -117,6 +138,7 @@ const copyEmail = async () => {
 
     display: flex;
     align-items: center;
+    position: relative;
 
     border: 1px solid var(--line);
     border-radius: 9999px;
