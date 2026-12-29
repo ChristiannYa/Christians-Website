@@ -17,9 +17,13 @@ import ScrollDownMouse from "./ScrollDownMouse.vue";
                 </h1>
                 <div class="w-[400px] max-md:w-full flexcol gap-y-1">
                     <p class="paragraph-lg leading-tight font-bold">
-                        Software Developer
+                        Web &amp; Software Developer
                     </p>
                     <div class="space-y-1">
+                        <p class="paragraph-lg">
+                            I build websites for businesses, and custom
+                            software designed around what you need.
+                        </p>
                         <p class="paragraph-lg">
                             I enjoy building software that is simple, unique,
                             and well done.

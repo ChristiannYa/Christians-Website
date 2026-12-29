@@ -92,9 +92,9 @@ const csvis: PortfolioProject = {
         { id: 1, skill: "Vue" },
         { id: 2, skill: "TypeScript" },
     ],
-    desc: "Drawing tool for coordinate graphs and line charts. Sketch \
-           geometry, algebra, and physics in 2D or 3D, with drawings saved \
-           as you edit",
+    desc: "Drawing tool for students, and anyone who needs coordinate graphs \
+           or line charts. Sketch geometry, algebra, and physics in 2D or \
+           3D, with drawings saved as you edit",
     link: "https://csvis.netlify.app/",
 };
 
