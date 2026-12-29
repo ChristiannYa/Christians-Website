@@ -22,6 +22,6 @@ const contact = useTemplateRef("contact");
             :is-dark-mode="isDarkMode"
             @join="contact?.highlightPills()"
         />
-        <ContactSection ref="contact" :is-dark-mode="isDarkMode" />
+        <ContactSection ref="contact" />
     </div>
 </template>

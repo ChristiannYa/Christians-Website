@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, useTemplateRef } from "vue";
 import { miscellaneous, socials } from "../../assets/icons";
+import MaskIcon from "../../components/MaskIcon.vue";
 import { copyText } from "../../utils/copyText";
 import { onceInView } from "../../utils/onceInView";
 import BorderTrail from "./BorderTrail.vue";
-
-const props = defineProps<{ isDarkMode: boolean }>();
 
 const EMAIL = "chris.lopez.webdev@gmail.com";
 const GITHUB_NAME = "ChristiannYa";
@@ -19,12 +18,9 @@ const isCopied = ref(false);
 const pills = useTemplateRef<HTMLElement>("pills");
 const isHighlighted = ref(false);
 
-const copyIcon = computed(() => {
-    const { checkMark, copy } = miscellaneous;
-    const icon = isCopied.value ? checkMark : copy;
-
-    return props.isDarkMode ? icon.light : icon.dark;
-});
+const copyIcon = computed(() =>
+    isCopied.value ? miscellaneous.checkMark : miscellaneous.copy,
+);
 
 const copyEmail = async () => {
     if (!(await copyText(EMAIL))) return;
@@ -60,17 +56,7 @@ defineExpose({ highlightPills });
                         rel="noopener noreferrer"
                     >
                         <span class="contact__address">{{ GITHUB_NAME }}</span>
-                        <span class="contact__copy">
-                            <img
-                                :src="
-                                    isDarkMode
-                                        ? socials.github.light
-                                        : socials.github.dark
-                                "
-                                alt=""
-                                class="contact__icon"
-                            />
-                        </span>
+                        <MaskIcon :src="socials.github" class="contact__icon" />
                         <BorderTrail
                             v-if="isHighlighted"
                             @animationend="isHighlighted = false"
@@ -85,13 +71,7 @@ defineExpose({ highlightPills });
                         @click="copyEmail"
                     >
                         <span class="contact__address">{{ EMAIL }}</span>
-                        <span class="contact__copy">
-                            <img
-                                :src="copyIcon"
-                                alt=""
-                                class="contact__icon"
-                            />
-                        </span>
+                        <MaskIcon :src="copyIcon" class="contact__icon" />
                         <BorderTrail
                             v-if="isHighlighted"
                             @animationend="isHighlighted = false"
@@ -129,11 +109,12 @@ defineExpose({ highlightPills });
 .contact__pill {
     --line: color-mix(in srgb, var(--text1-op-full) 15%, transparent);
 
-    /* The paddings and the copy button scale with this size */
+    /* The paddings and the icon scale with this size */
     font-size: 1rem;
 
     max-width: 100%;
-    padding: 0.25em 0.25em 0.25em 0.875em;
+    min-height: 2.5em;
+    padding: 0.25em 0.875em;
     gap: 0.75em;
 
     display: flex;
@@ -157,22 +138,9 @@ defineExpose({ highlightPills });
     font-family: var(--ff-2);
 }
 
-/* Round backdrop which holds the pill's icon */
-.contact__copy {
-    width: 1.875em;
-    height: 1.875em;
-    flex-shrink: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 50%;
-    background: var(--line);
-}
-
 .contact__icon {
     width: 1em;
     height: 1em;
+    flex-shrink: 0;
 }
 </style>
