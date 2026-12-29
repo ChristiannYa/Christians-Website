@@ -54,7 +54,8 @@ const tgPhotography: PortfolioProject = {
     preview: { type: "image", src: portfolioImages.taniaPhotography },
     tools: [
         { id: 1, skill: "Express" },
-        { id: 2, skill: "React" },
+        { id: 2, skill: "Vue" },
+        { id: 3, skill: "TypeScript" },
     ],
     desc: "Modern photography & videography portfolio. Features beautiful\
            galleries, team member's profiles, and a contact form",
