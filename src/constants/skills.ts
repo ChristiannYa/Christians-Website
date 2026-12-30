@@ -5,8 +5,6 @@ export interface Skill {
     icon: string;
     label: string;
     accents: string[];
-    /** Small image pinned to the top right corner of the badge */
-    emblem?: string;
 }
 
 export interface SkillGroup {
@@ -74,7 +72,6 @@ export const skillGroups: SkillGroup[] = [
                 label: "CachyOS",
                 accents: skillAccents.CachyOS,
                 icon: skills.cachyos,
-                emblem: skills.tux,
             },
             {
                 label: "Neovim",

@@ -9,7 +9,6 @@ import neovim from "./neovim-icon.svg";
 import kitty from "./kitty-icon.svg";
 import zsh from "./zsh-icon.svg";
 import cachyos from "./cachyos-icon.svg";
-import tux from "./tux-icon.svg";
 import psql from "./psql-icon.svg";
 import express from "./express-icon.svg";
 import godot from "./godot-icon.svg";
@@ -27,7 +26,6 @@ export const skills = {
   kitty,
   zsh,
   cachyos,
-  tux,
   psql,
   express,
   godot,

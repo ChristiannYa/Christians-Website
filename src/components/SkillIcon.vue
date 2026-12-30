@@ -20,7 +20,7 @@ const accentStops = computed(() => {
 
 <template>
     <span
-        class="skillBadge relative inline-flex items-center pr-4
+        class="skillBadge inline-flex items-center pr-4
             max-[769px]:text-sm rounded-xl cursor-default"
         :style="{
             backgroundColor,
@@ -40,16 +40,6 @@ const accentStops = computed(() => {
         >
             {{ skill.label }}
         </span>
-        <!-- The backdrop keeps the emblem visible outside the badge -->
-        <span
-            v-if="skill.emblem"
-            class="absolute -top-2 -right-1.5 p-0.5 rounded-full bg-inherit"
-        >
-            <span
-                class="skillBadge__emblem skillBadge__paint block w-4 h-4"
-                :style="{ '--icon': `url(&quot;${skill.emblem}&quot;)` }"
-            />
-        </span>
     </span>
 </template>
 
@@ -58,8 +48,7 @@ const accentStops = computed(() => {
     background-image: linear-gradient(90deg, var(--accent-stops));
 }
 
-.skillBadge__icon,
-.skillBadge__emblem {
+.skillBadge__icon {
     mask: var(--icon) center / contain no-repeat;
 }
 

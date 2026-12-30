@@ -30,43 +30,57 @@ defineProps<{ isDarkMode: boolean }>();
 .skillGroups {
     gap: 8px;
 
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .skillGroup {
-    padding: 12px;
+    /* No side padding, the longest badges need the full width of a column */
+    padding: 4px 0;
 
     /* A fainter version of the card, so that it stays in the background */
     background: color-mix(in srgb, var(--componentBg-2) 50%, transparent);
     border: 1px solid color-mix(in srgb, var(--text1-op-full) 7%, transparent);
     border-radius: 1rem;
-
-    /* Groups share a row while each has room for a badge */
-    flex: 1 1 12.5rem;
 }
 
 .skillsContainer {
-    width: 100%;
+    /* Centers the stack while its icons stay aligned to the left */
+    width: fit-content;
     margin: 0 auto;
 
     gap: 0.5rem;
 
     display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
-@media (max-width: 768px) {
+.skillBadge {
+    /* Matches the blank space that the icons have on their left */
+    padding-right: 0.5em;
+}
+
+@media (max-width: 520px) {
     .skillGroups {
-        flex-direction: column;
+        gap: 6px;
+
+        container-type: inline-size;
     }
 
     .skillGroup {
-        /* A flex basis would set the height in a column */
-        flex: none;
+        padding: 2px;
+    }
+
+    /* Shrinks the badges with the columns, so that the longest ones fit */
+    .skillBadge {
+        padding-right: 0.33em;
+        font-size: min(0.875rem, 4cqw - 1.2px);
+    }
+
+    .skillBadge :deep(.skillBadge__icon) {
+        width: 2em;
+        height: 2em;
     }
 }
 </style>
