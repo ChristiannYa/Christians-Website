@@ -53,7 +53,7 @@ defineProps<{ isDarkMode: boolean }>();
 <style scoped>
 .amw {
     /* Keeps the content from stretching flat on wide screens */
-    max-width: 56rem;
+    max-width: 720px;
     gap: 32px;
 
     display: flex;
